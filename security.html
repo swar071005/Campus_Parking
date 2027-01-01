@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusPark | Security Office</title>
+<link rel="stylesheet" href="security.css">
+</head>
+<body>
+
+<div id="loginView" class="login-screen">
+    <div class="login-card">
+        <div class="brand">Campus<span>Park</span></div>
+        <p class="eyebrow">GATE OPERATIONS PORTAL</p>
+        <h1>Security Office</h1>
+        <p class="muted">Sign in to manage campus vehicle entry and exit.</p>
+        <form id="loginForm">
+            <label>Email address</label>
+            <input id="email" type="email" required>
+            <label>Password</label>
+            <input id="password" type="password" required>
+            <button class="primary-btn" id="loginButton">Sign in to Security Office</button>
+            <p id="loginMessage" class="message"></p>
+        </form>
+        <a href="index.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/><path d="M3 5v14"/></svg> Back to website</a>
+    </div>
+</div>
+
+<div id="appView" class="app hidden">
+    <aside class="sidebar">
+        <div class="brand">Campus<span>Park</span></div>
+        <p class="office-tag">SECURITY OPERATIONS</p>
+        <div class="staff-card">
+            <div class="staff-avatar">S</div>
+            <div><strong id="staffName">Security Office</strong><small>Gate Security Staff</small></div>
+        </div>
+
+        <p class="side-heading">WORKSPACE</p>
+        <nav>
+            <button class="nav-item active" data-view="overview"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg> Overview</button>
+            <button class="nav-item" data-view="records"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg> Booking Records</button>
+            <button class="nav-item" data-view="checkin"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/><path d="M4 19h16"/></svg> Vehicle Check-in</button>
+            <button class="nav-item" data-view="checkout"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/><path d="M4 5h16"/></svg> Vehicle Check-out</button>
+            <button class="nav-item" data-view="parking"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> Parking Status</button>
+            <button class="nav-item" data-view="history"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Entry/Exit History</button>
+            <button class="nav-item" data-view="profile"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> My Profile</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Security system online</span>
+            <button id="logoutButton" class="logout-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg> Sign out</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div><p class="eyebrow">CAMPUSPARK / GATE OPERATIONS</p><h1 id="pageTitle">Security Overview</h1></div>
+            <span id="topStaff"></span>
+        </header>
+
+        <section id="overviewView" class="view-section">
+            <div class="welcome">
+                <div><p class="eyebrow">CAMPUS ACCESS MANAGEMENT</p><h2>Welcome, <span id="welcomeName">Security Office</span></h2><p>Monitor reservations and manage vehicle entry and exit.</p></div>
+                <div class="welcome-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></div>
+            </div>
+            <div class="stats">
+                <article class="stat-card"><span>Pending check-ins</span><strong id="pendingCount">0</strong><small>Awaiting entry</small></article>
+                <article class="stat-card"><span>Vehicles inside</span><strong id="insideCount">0</strong><small>Currently on campus</small></article>
+                <article class="stat-card"><span>Completed check-outs</span><strong id="completedCount">0</strong><small>Exited vehicles</small></article>
+                <article class="stat-card"><span>Total bookings</span><strong id="totalCount">0</strong><small>All reservations</small></article>
+            </div>
+            <div class="stats">
+                <article class="stat-card"><span>Available slots</span><strong id="availableCount">0</strong></article>
+                <article class="stat-card"><span>Occupied slots</span><strong id="occupiedCount">0</strong></article>
+            </div>
+            <button class="primary-btn" data-open="records">View booking records</button>
+        </section>
+
+        <section id="recordsView" class="view-section hidden">
+            <div class="panel-heading"><h2>All Booking Records</h2><button class="secondary-btn" data-refresh>↻ Refresh</button></div>
+            <input id="searchInput" type="search" placeholder="Search vehicle, student, slot or booking ID">
+            <div id="recordsList" class="records-list"></div>
+        </section>
+
+        <section id="checkinView" class="view-section hidden">
+            <div class="panel-heading"><h2>Vehicles Awaiting Entry</h2><button class="secondary-btn" data-refresh>↻ Refresh</button></div>
+            <div id="checkinList" class="records-list"></div>
+        </section>
+
+        <section id="checkoutView" class="view-section hidden">
+            <div class="panel-heading"><h2>Vehicles Currently Inside</h2><button class="secondary-btn" data-refresh>↻ Refresh</button></div>
+            <div id="checkoutList" class="records-list"></div>
+        </section>
+
+        <section id="parkingView" class="view-section hidden">
+            <div class="panel-heading"><h2>Live Parking Status</h2><button class="secondary-btn" data-refresh>↻ Refresh</button></div>
+            <div class="maintenance-panel">
+                <h3>Maintenance Controls</h3>
+                <p>Mark available parking slots as under maintenance, or restore them when maintenance is complete.</p>
+                <div id="maintenanceList" class="parking-grid"></div>
+            </div>
+            <div id="parkingList"></div>
+        </section>
+
+        <section id="historyView" class="view-section hidden">
+            <div class="panel-heading"><h2>Entry / Exit History</h2><button class="secondary-btn" data-refresh>↻ Refresh</button></div>
+            <div id="historyList" class="records-list"></div>
+        </section>
+
+        <section id="profileView" class="view-section hidden">
+            <div class="panel-heading"><h2>My Profile</h2></div>
+            <form id="profileForm" class="profile-form">
+                <label>Full name</label><input id="profileName" required>
+                <label>Email address</label><input id="profileEmail" type="email" required>
+                <button class="primary-btn">Save changes</button>
+                <p id="profileMessage" class="message"></p>
+            </form>
+        </section>
+
+        <p id="message" class="message"></p>
+        <footer>CampusPark · Security Office · Campus parking management system</footer>
+    </main>
+</div>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="parking-map.js"></script>
+<script src="security.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusPark | Student Portal</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div id="authView" class="auth-page">
+    <div class="auth-card">
+        <div class="brand">Campus<span>Park</span></div>
+        <p class="eyebrow">STUDENT PARKING PORTAL</p>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="muted" id="authSubtitle">Sign in to manage your parking.</p>
+
+        <form id="authForm">
+            <div id="nameGroup" class="field hidden">
+                <label>Full name</label>
+                <input id="name" required>
+            </div>
+            <div class="field">
+                <label>Email address</label>
+                <input id="email" type="email" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input id="password" type="password" required>
+            </div>
+            <button class="primary-btn full-btn" id="authButton">Sign in</button>
+            <p id="authMessage" class="message"></p>
+        </form>
+
+        <p class="switch-auth">
+            <span id="switchText">Don't have an account?</span>
+            <button type="button" id="switchAuth">Create account</button>
+        </p>
+        <a href="index.html">â† Back to website</a>
+    </div>
+</div>
+
+<div id="appView" class="app hidden">
+    <aside class="sidebar">
+        <a class="side-brand" href="#">Campus<span>Park</span></a>
+        <p class="side-label">STUDENT WORKSPACE</p>
+
+        <nav>
+            <button class="nav-link active" data-section="overview"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg> Overview</button>
+            <button class="nav-link" data-section="vehicles"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l1-6-2-5H6l-2 5 1 6Z"/><path d="M4 11h16M7 17v2m10-2v2M7 14h.01M17 14h.01"/></svg> My Vehicles</button>
+            <button class="nav-link" data-section="bookslot"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 10h18M8 15h3m-3 3h7"/></svg> Book Slot</button>
+            <button class="nav-link" data-section="bookings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg> My Bookings</button>
+            <button class="nav-link" data-section="profile"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> My Profile</button>
+            <button class="nav-link hidden" id="adminNav" data-section="admin"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1z"/></svg> Admin Overview</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-mini">
+                <div class="avatar" id="userInitial">U</div>
+                <div><strong id="sideName">User</strong><small id="sideRole">Student</small></div>
+            </div>
+            <button id="logoutButton" class="logout-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg> Sign out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CAMPUSPARK / STUDENT PORTAL</p>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+            <span id="topName"></span>
+        </header>
+
+        <section id="overviewSection" class="page-section">
+            <div class="welcome-banner">
+                <div>
+                    <p class="eyebrow">YOUR PARKING, SIMPLIFIED</p>
+                    <h2>Welcome, <span id="welcomeName">there</span>!</h2>
+                    <p>Find a space, reserve your slot and get moving.</p>
+                </div>
+                <div class="banner-icon">P</div>
+            </div>
+
+            <div class="stat-grid">
+                <article class="stat-card"><span>Available slots</span><strong id="availableCount">â€”</strong><small>Ready to reserve</small></article>
+                <article class="stat-card"><span>My vehicles</span><strong id="vehicleCount">â€”</strong><small>Registered vehicles</small></article>
+                <article class="stat-card"><span>My bookings</span><strong id="bookingCount">â€”</strong><small>Total reservations</small></article>
+            </div>
+
+            <div class="section-heading"><h2>Quick actions</h2></div>
+            <div class="quick-grid">
+                <button class="quick-card" data-go="vehicles"><strong>+ Add a vehicle</strong><small>Register your vehicle</small></button>
+                <button class="quick-card" data-go="bookslot"><strong>â–¦ Book a slot</strong><small>View and reserve available parking</small></button>
+                <button class="quick-card" data-go="bookings"><strong>â–¤ My bookings</strong><small>Review reservations</small></button>
+            </div>
+        </section>
+
+        <section id="vehiclesSection" class="page-section hidden">
+            <div class="section-heading"><h2>My Vehicles</h2></div>
+            <form id="vehicleForm" class="panel form-row">
+                <div class="field">
+                    <label>Registration number</label>
+                    <input id="vehicleNo" placeholder="MH01AB1234" required>
+                </div>
+                <div class="field">
+                    <label>Vehicle type</label>
+                    <select id="vehicleType" required>
+    <option value="" disabled selected>Select vehicle type</option>
+    <option value="Motorcycles">Motorcycle</option>
+    <option value="Scooters">Scooter</option>
+    <option value="Mopeds">Moped</option>
+    <option value="Electric Two-Wheelers">Electric Two-Wheeler</option>
+    <option value="Hatchbacks">Hatchback</option>
+    <option value="Sedans">Sedan</option>
+    <option value="SUVs / Jeeps">SUV / Jeep</option>
+    <option value="Electric Cars">Electric Car</option>
+</select>
+                </div>
+                <button class="primary-btn">Add vehicle</button>
+            </form>
+            <div id="vehicleList" class="data-list"></div>
+        </section>
+
+        <section id="bookslotSection" class="page-section hidden">
+            <div class="section-heading">
+                <h2>Book a Parking Slot</h2>
+                <button class="secondary-btn" id="refreshBookSlots">Refresh</button>
+            </div>
+            <p>Select an available bay on the map to book your parking slot.</p>
+            <div class="legend">
+                <span>Available</span>
+                <span>Occupied</span>
+                <span>Maintenance</span>
+            </div>
+            <div id="bookSlotList"></div>
+        </section>
+
+        <section id="bookingsSection" class="page-section hidden">
+            <div class="section-heading">
+                <h2>My Bookings</h2>
+                <button class="secondary-btn" id="refreshBookings">â†» Refresh</button>
+            </div>
+            <div id="bookingList" class="data-list"></div>
+        </section>
+
+        <section id="profileSection" class="page-section hidden">
+            <div class="section-heading"><h2>My Profile</h2></div>
+            <form id="profileForm" class="panel profile-form">
+                <div class="field"><label>Full name</label><input id="profileName" required></div>
+                <div class="field"><label>Email address</label><input id="profileEmail" type="email" required></div>
+                <button class="primary-btn">Save changes</button>
+                <p id="profileMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="adminSection" class="page-section hidden">
+            <div class="section-heading">
+                <h2>Admin Overview</h2>
+                <button class="secondary-btn" id="refreshAdmin">â†» Refresh</button>
+            </div>
+            <div class="stat-grid">
+                <article class="stat-card"><span>Students</span><strong id="adminStudents">â€”</strong></article>
+                <article class="stat-card"><span>Vehicles</span><strong id="adminVehicles">â€”</strong></article>
+                <article class="stat-card"><span>Total slots</span><strong id="adminTotal">â€”</strong></article>
+                <article class="stat-card"><span>Available</span><strong id="adminAvailable">â€”</strong></article>
+                <article class="stat-card"><span>Occupied</span><strong id="adminOccupied">â€”</strong></article>
+                <article class="stat-card"><span>Bookings</span><strong id="adminBookings">â€”</strong></article>
+            </div>
+        </section>
+
+        <div id="vehicleModal" class="vehicle-modal hidden">
+    <div class="vehicle-modal-card">
+        <div class="vehicle-modal-header">
+            <div>
+                <span class="eyebrow">CAMPUSPARK / BOOKING</span>
+                <h2>Select Your Vehicle</h2>
+                <p id="vehicleModalSubtitle">Choose a registered vehicle.</p>
+            </div>
+            <button type="button" id="vehicleModalClose" class="modal-close">&times;</button>
+        </div>
+
+        <div id="vehicleOptions" class="vehicle-options"></div>
+
+        <div class="vehicle-modal-actions">
+            <button type="button" id="vehicleModalCancel" class="secondary-btn">Cancel</button>
+            <button type="button" id="vehicleModalConfirm" class="primary-btn">Confirm Booking</button>
+        </div>
+    </div>
+</div>
+<div id="bookingSuccessModal" class="success-modal hidden">
+    <div class="success-modal-card">
+        <div class="success-check">
+            <svg viewBox="0 0 52 52">
+                <path d="M14 27 L22 35 L39 17"></path>
+            </svg>
+        </div>
+
+        <span class="success-eyebrow">CAMPUSPARK / CONFIRMED</span>
+        <h2>Booking Successful!</h2>
+        <p class="success-description">Your parking space has been reserved.</p>
+
+        <div class="success-details">
+            <div><span>Booking ID</span><strong id="successBookingId">â€”</strong></div>
+            <div><span>Vehicle</span><strong id="successVehicle">â€”</strong></div>
+            <div><span>Vehicle Type</span><strong id="successVehicleType">â€”</strong></div>
+            <div><span>Parking Slot</span><strong id="successSlot">â€”</strong></div>
+            <div><span>Booking Time</span><strong id="successTime">â€”</strong></div>
+        </div>
+
+        <button type="button" id="successDone" class="primary-btn">Done</button>
+    </div>
+</div>
+
+<div id="receiptModal" class="success-modal hidden">
+    <div class="success-modal-card receipt-card">
+        <span class="success-eyebrow">CAMPUSPARK / DIGITAL RECEIPT</span>
+        <h2>Parking Receipt</h2>
+        <p class="success-description">Saved booking record</p>
+
+        <div class="success-details">
+            <div><span>Receipt Number</span><strong id="receiptNumber">â€”</strong></div>
+            <div><span>Booking ID</span><strong id="receiptBookingId">â€”</strong></div>
+            <div><span>Student</span><strong id="receiptStudent">â€”</strong></div>
+            <div><span>Email</span><strong id="receiptEmail">â€”</strong></div>
+            <div><span>Vehicle</span><strong id="receiptVehicle">â€”</strong></div>
+            <div><span>Vehicle Type</span><strong id="receiptVehicleType">â€”</strong></div>
+            <div><span>Parking Slot</span><strong id="receiptSlot">â€”</strong></div>
+            <div><span>Zone</span><strong id="receiptZone">â€”</strong></div>
+            <div><span>Booking Date</span><strong id="receiptDate">â€”</strong></div>
+            <div><span>Issued At</span><strong id="receiptIssued">â€”</strong></div>
+            <div><span>Status</span><strong id="receiptStatus">â€”</strong></div>
+        </div>
+
+        <button type="button" id="receiptClose" class="primary-btn">Close Receipt</button>
+    </div>
+</div>
+
+        <div id="globalMessage" class="global-message"></div>
+        <footer>CampusPark Â· Campus parking management system</footer>
+    </main>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="parking-map.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

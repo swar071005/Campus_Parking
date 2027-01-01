@@ -1,0 +1,710 @@
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263a;--border:#26394f;--text:#edf5fc;--muted:#91a4b9;--teal:#20c6b3;--red:#ef6464;--yellow:#eab85b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#19334a,var(--bg) 65%)}
+.login-card{width:min(440px,100%);padding:36px;background:var(--panel);border:1px solid var(--border);border-radius:20px}
+.brand{font-size:27px;font-weight:800}.brand span{color:var(--teal)}
+.eyebrow,.office-tag,.side-heading{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--teal)}
+.login-card h1{margin:12px 0}.muted{color:var(--muted)}
+label{display:block;font-size:13px;color:#b9c9d8;margin:17px 0 8px}
+input{width:100%;padding:13px;background:#0c1727;color:var(--text);border:1px solid var(--border);border-radius:9px;outline:none}
+input:focus{border-color:var(--teal)}
+.primary-btn,.secondary-btn,.action-btn{border:0;border-radius:9px;padding:12px 16px;font-weight:700}
+.primary-btn{background:var(--teal);color:#06221f}
+.secondary-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+.action-btn{background:#164b43;color:#7ef0d8}
+.action-btn.checkout{background:#47363a;color:#ffaaaa}
+.login-card .primary-btn{width:100%;margin-top:20px}
+.login-card a{display:inline-block;margin-top:15px;color:var(--muted);text-decoration:none;font-size:13px}
+.message{color:#ff9292;font-size:13px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:#101b2b;border-right:1px solid var(--border);padding:25px 17px;display:flex;flex-direction:column;z-index:3}
+.office-tag{margin:9px 0 24px}
+.staff-card{display:flex;gap:12px;align-items:center;padding:13px;background:var(--panel);border:1px solid var(--border);border-radius:11px}
+.staff-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#174a50;color:var(--teal);font-weight:800}
+.staff-card strong,.staff-card small{display:block}.staff-card small{font-size:11px;color:var(--muted);margin-top:5px}
+.side-heading{margin:25px 10px 10px}
+.sidebar nav{display:grid;gap:6px}
+.nav-item{border:0;background:transparent;color:#aab9c9;text-align:left;padding:12px;border-radius:8px}
+.nav-item:hover,.nav-item.active{background:#173a42;color:var(--teal)}
+.sidebar-bottom{margin-top:auto;display:grid;gap:17px}
+.online{font-size:11px;color:var(--teal);padding:10px}
+.logout-btn{border:0;background:transparent;text-align:left;color:#e58a8a;padding:10px}
+.main{margin-left:255px;padding:30px 38px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{margin:5px 0;font-size:26px}
+#topStaff{font-size:13px;color:var(--muted)}
+.welcome{display:flex;align-items:center;justify-content:space-between;padding:27px 30px;border-radius:15px;background:linear-gradient(110deg,#123b45,#172c43);border:1px solid #24515a}
+.welcome h2{margin:10px 0}.welcome p{color:#b2c9d3}
+.welcome-icon{font-size:50px;color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.stat-card{padding:19px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.stat-card span,.stat-card small{display:block;color:var(--muted);font-size:12px}
+.stat-card strong{display:block;font-size:29px;color:var(--teal);margin:12px 0}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:20px 0}
+.panel-heading h2{font-size:21px}
+.records-list{display:grid;gap:12px;margin-top:17px}
+.record-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.record-card strong,.record-card small{display:block}
+.record-card small{font-size:12px;color:var(--muted);margin-top:7px}
+.status{display:inline-block;padding:6px 10px;border-radius:18px;font-size:11px;text-transform:capitalize;background:#263a50;color:#b8d4f4}
+.status.booked{background:#4b4029;color:#f3d28c}
+.status.active{background:#194b3d;color:#8de4b0}
+.status.completed{background:#263a50;color:#b8d4f4}
+.status.cancelled{background:#492b32;color:#ff9b9b}
+.parking-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:18px}
+.parking-card{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:16px;display:grid;gap:8px}
+.parking-card strong{font-size:20px}.parking-card small{color:var(--muted)}
+.parking-card.available{border-color:#247a69}.parking-card.occupied{border-color:#783c45}.parking-card.maintenance{border-color:#806b3b}
+.profile-form{max-width:520px;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px}
+.profile-form .primary-btn{margin-top:20px}
+footer{text-align:center;color:#71849a;font-size:11px;margin:45px 0 10px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{position:static;width:auto;padding:14px}.sidebar nav{display:flex;overflow-x:auto}.nav-item{white-space:nowrap;font-size:12px}.staff-card,.side-heading,.office-tag,.sidebar-bottom{display:none}.main{margin:0;padding:18px}.stats{grid-template-columns:1fr 1fr}.record-card{align-items:flex-start;flex-direction:column}.welcome{padding:18px}}
+
+/* CAMPUSPARK INTERACTIVE MAP */
+.campus-map-wrapper {
+    background: var(--panel, #172b3a);
+    border: 1px solid var(--border, #34495e);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.campus-map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.campus-map-heading h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.campus-map-heading p {
+    color: var(--muted, #aabac7);
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+.live-indicator {
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: var(--muted, #aabac7);
+}
+
+.map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.map-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.campus-map-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.campus-parking-svg {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    height: auto;
+}
+
+.map-slot:hover rect {
+    stroke: #ffffff;
+    stroke-width: 3;
+    filter: brightness(1.3);
+}
+
+.map-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 17px;
+    font-size: 12px;
+    color: var(--muted, #aabac7);
+}
+
+.map-summary b {
+    color: var(--text, #ffffff);
+}
+
+@media(max-width:600px) {
+    .campus-map-wrapper {
+        padding: 12px;
+    }
+}
+
+/* 3D CAMPUSPARK VIEW */
+.campus-3d-view {
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #b9d4e2;
+    cursor: grab;
+    touch-action: none;
+}
+.campus-3d-view:active {
+    cursor: grabbing;
+}
+.campus-3d-view canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.campus-map-wrapper {
+    overflow: hidden;
+}
+@media(max-width:650px) {
+    .campus-3d-view {
+        height: 400px;
+    }
+}
+
+/* REALISTIC CAMPUSPARK CAMPUS VIEW */
+.realistic-campus {
+    background: #172b38;
+    border: 1px solid #344b59;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+}
+
+.realistic-campus .campus-map-heading h3 {
+    color: #f2f6f8;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+}
+
+.realistic-campus .campus-map-heading p {
+    color: #a9bbc5;
+}
+
+.realistic-campus .campus-map-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+    color: #b7c6ce;
+    font-size: 12px;
+}
+
+.realistic-campus .campus-map-toolbar span {
+    background: #263e4d;
+    border: 1px solid #3b5665;
+    border-radius: 20px;
+    padding: 7px 11px;
+}
+
+.realistic-campus .campus-3d-view {
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #c6d8e3;
+    border: 1px solid #526b79;
+    cursor: grab;
+    touch-action: none;
+}
+
+.realistic-campus .campus-3d-view:active {
+    cursor: grabbing;
+}
+
+.realistic-campus .campus-3d-view canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.campus-reset-view {
+    margin-left: auto;
+    border: 1px solid #597485;
+    border-radius: 20px;
+    background: #263e4d;
+    color: #ffffff;
+    padding: 7px 14px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.campus-reset-view:hover {
+    background: #36576b;
+}
+
+.realistic-campus .map-legend {
+    margin: 12px 0;
+    color: #c0cdd3;
+}
+
+.realistic-campus .map-summary {
+    color: #b7c6ce;
+    gap: 22px;
+    padding-top: 18px;
+}
+
+.realistic-campus .map-summary b {
+    color: #ffffff;
+    margin-left: 4px;
+}
+
+@media(max-width:700px) {
+    .realistic-campus {
+        padding: 12px;
+    }
+
+    .realistic-campus .campus-3d-view {
+        height: 420px;
+    }
+
+    .realistic-campus .campus-map-toolbar {
+        gap: 6px;
+    }
+}
+
+/* CAMPUSPARK - APPROVED SATELLITE 3D DESIGN */
+.satellite-campus {
+    padding: 0 !important;
+    margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid #35423a;
+    border-radius: 16px;
+    background: #202a25;
+    box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+
+.satellite-map {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    min-height: 500px;
+    overflow: hidden;
+    background: #202b27;
+    isolation: isolate;
+}
+
+.satellite-map .campus-3d-view {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    overflow: hidden;
+    background: #202b27;
+    cursor: grab;
+    touch-action: none;
+}
+
+.satellite-map .campus-3d-view:active {
+    cursor: grabbing;
+}
+
+.satellite-map .campus-3d-view canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.satellite-sidebar {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    padding: 26px 24px;
+    color: #f4f5ef;
+    background: rgba(19, 26, 25, .96);
+    border-right: 1px solid rgba(255,255,255,.12);
+    box-shadow: 10px 0 28px rgba(0,0,0,.22);
+    pointer-events: none;
+}
+
+.satellite-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #32a85d;
+    color: white;
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.satellite-brand strong {
+    display: block;
+    color: #f5f5ef;
+    font-size: 19px;
+    letter-spacing: -.5px;
+}
+
+.satellite-brand strong span {
+    color: #43bd70;
+}
+
+.satellite-brand small {
+    display: block;
+    margin-top: 4px;
+    color: #aab5aa;
+    font-size: 10px;
+}
+
+.satellite-divider {
+    height: 1px;
+    margin: 24px 0;
+    background: rgba(224,234,222,.2);
+}
+
+.satellite-legend {
+    display: grid;
+    gap: 17px;
+    color: #e8ebe5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .25px;
+}
+
+.satellite-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.satellite-legend .dot {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.satellite-legend .available { background: #35bd68; }
+.satellite-legend .occupied { background: #ed4945; }
+.satellite-legend .maintenance { background: #f59e0b; }
+
+.satellite-stats {
+    display: grid;
+    gap: 20px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 38px;
+    color: #e4e9e1;
+    font-size: 27px;
+    text-align: center;
+}
+
+.stat-icon.green { color: #35bd68; }
+.stat-icon.red { color: #ed4945; }
+.stat-icon.grey { color: #f59e0b; }
+
+.stat-row small {
+    display: block;
+    color: #c2cbc0;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.stat-row strong {
+    display: block;
+    color: #fff;
+    font-size: 27px;
+    line-height: 1.1;
+    font-weight: 750;
+}
+
+.satellite-live {
+    position: absolute;
+    z-index: 6;
+    top: 22px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 25px;
+    background: rgba(21,28,27,.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.satellite-live > i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #35bd68;
+    box-shadow: 0 0 10px rgba(53,189,104,.65);
+}
+
+.satellite-reset {
+    width: 31px;
+    height: 31px;
+    margin-left: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: #303b36;
+    color: #fff;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.satellite-reset:hover {
+    background: #3d5145;
+}
+
+.satellite-campus-label {
+    position: absolute;
+    z-index: 6;
+    left: 24px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 28px;
+    background: rgba(20,27,25,.92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    pointer-events: none;
+}
+
+.satellite-campus-label span {
+    color: #c6d0c5;
+    font-size: 17px;
+}
+
+.satellite-hint {
+    position: absolute;
+    z-index: 6;
+    right: 22px;
+    bottom: 25px;
+    color: #f3f2e9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-shadow: 0 2px 5px #111;
+    pointer-events: none;
+}
+
+@media(max-width: 760px) {
+    .satellite-map {
+        height: 590px;
+    }
+
+    .satellite-sidebar {
+        width: 190px;
+        padding: 16px 14px;
+    }
+
+    .brand-mark {
+        flex-basis: 38px;
+        height: 38px;
+        font-size: 27px;
+    }
+
+    .satellite-brand strong {
+        font-size: 14px;
+    }
+
+    .satellite-divider {
+        margin: 16px 0;
+    }
+
+    .satellite-legend {
+        gap: 12px;
+        font-size: 10px;
+    }
+
+    .satellite-stats {
+        gap: 14px;
+    }
+
+    .stat-row strong {
+        font-size: 21px;
+    }
+
+    .stat-icon {
+        width: 28px;
+        font-size: 21px;
+    }
+
+    .satellite-live {
+        top: 12px;
+        right: 12px;
+    }
+
+    .satellite-hint {
+        display: none;
+    }
+}
+
+@media(max-width: 480px) {
+    .satellite-map {
+        height: 520px;
+    }
+
+    .satellite-sidebar {
+        width: 155px;
+        padding: 12px 10px;
+    }
+
+    .satellite-brand {
+        gap: 7px;
+    }
+
+    .brand-mark {
+        flex-basis: 30px;
+        height: 30px;
+        font-size: 22px;
+    }
+
+    .satellite-brand strong {
+        font-size: 11px;
+    }
+
+    .satellite-brand small {
+        font-size: 8px;
+    }
+
+    .satellite-campus-label {
+        left: 10px;
+        bottom: 12px;
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+}
+
+/* Consistent inline SVG interface icons */
+.ui-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: -4px;
+    margin-right: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+.nav-link, .nav-item, .logout-btn {
+    display: flex;
+    align-items: center;
+}
+.welcome-icon .ui-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0;
+}
+.stat-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+.satellite-reset svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+.satellite-campus-label svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    vertical-align: middle;
+}
+
+/* Security maintenance controls */
+.maintenance-panel {
+    margin: 20px 0 26px;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+.maintenance-panel h3 {
+    margin: 0 0 7px;
+}
+.maintenance-panel p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.parking-card.maintenance {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.07);
+}
+.maintenance-toggle {
+    width: 100%;
+    margin-top: 5px;
+}
+.maintenance-toggle:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.maintenance-locked {
+    color: #f59e0b !important;
+    font-weight: 600;
+}
