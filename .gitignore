@@ -11,3 +11,23 @@ backup_before_rebuild/
 !.env.example
 *.bak
 *.backup
+
+# Local backup and temporary files
+*_backup.*
+*-backup.*
+*_before_*
+*.bak
+*.backup
+
+# Local maintenance scripts
+apply_*.py
+assign_existing_sections.py
+check_*.py
+create_staff.py
+expand_parking_sections.py
+inspect_slot_codes.py
+patch_*.py
+rename_parking_slots.py
+reset_security_password.py
+upgrade_db.py
+verify_parking.py
