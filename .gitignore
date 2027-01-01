@@ -31,3 +31,7 @@ rename_parking_slots.py
 reset_security_password.py
 upgrade_db.py
 verify_parking.py
+
+# Additional local backup files
+backend_old.py
+parking-map-backup-before-pro.js
