@@ -2,6 +2,11 @@
 
 CampusPark is a web-based campus parking management system designed to simplify vehicle registration, parking slot booking, and parking facility monitoring. It provides separate dashboards for students and security personnel to manage parking operations efficiently.
 
+## Live Portal Links
+
+- **Student Portal:** [Open Student Dashboard](http://127.0.0.1:5500/dashboard.html)
+- **Security Office Portal:** [Open Security Dashboard](http://127.0.0.1:5500/security.html)
+
 ## Features
 
 ### Student Dashboard
@@ -140,13 +145,13 @@ python -m http.server 5500
 
 ### 7. Access the application
 
-**Student Dashboard:**
+**Student Portal:**
 
-`http://127.0.0.1:5500/dashboard.html`
+[http://127.0.0.1:5500/dashboard.html](http://127.0.0.1:5500/dashboard.html)
 
-**Security Dashboard:**
+**Security Office Portal:**
 
-`http://127.0.0.1:5500/security.html`
+[http://127.0.0.1:5500/security.html](http://127.0.0.1:5500/security.html)
 
 ## Database
 
